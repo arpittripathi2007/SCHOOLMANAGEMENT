@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarkbyte - Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom styles for elements that Tailwind doesn't directly handle or for more game-like feel */
+    .sidebar {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      width: 250px;
+      height: calc(100% - 70px);
+      background: #2f323a;
+      padding-top: 30px;
+      transition: left 0.3s ease;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar.hidden {
+      left: -250px;
+    }
+
+    .sidebar .profile_image {
+      display: block;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      object-fit: cover;
+      /* Ensure image doesn't distort */
+    }
+
+    .sidebar h4 {
+      text-align: center;
+      color: #ccc;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      border-left: 3px solid transparent;
+      /* Added for active state indicator */
+    }
+
+    .sidebar a i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .sidebar a:hover {
+      background: #e9e9e9;
+      color: #2f323a;
+    }
+
+    .sidebar a.active {
+      /* Style for the active link */
+      background: #e9e9e9;
+      color: #2f323a;
+      border-left-color: #19B3D3;
+      /* Highlight active link */
+      font-weight: 600;
+    }
+
+    .content {
+      margin-top: 70px;
+      margin-left: 250px;
+      padding: 20px;
+      transition: margin-left 0.3s ease;
+      min-height: calc(100vh - 70px);
+      /* Ensure content area takes up full height */
+    }
+
+    .content.full {
+      margin-left: 0;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #22242A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      height: 70px;
+      z-index: 1000;
+    }
+
+    .sidebar_toggle {
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .sidebar_toggle:hover {
+      color: #19B3D3;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+    }
+
+    .panel_title {
+      flex: 1;
+      text-align: center;
+      color: #fff;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .panel_title span {
+      color: #19B3D3;
+    }
+
+    .logout_btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 15px;
+      background: #dd3b30;
+      border: none;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .logout_btn:hover {
+      background: #aa251b;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+        gap: 10px;
+      }
+
+      .panel_title {
+        order: -1;
+      }
+
+      .sidebar {
+        top: auto;
+        /* Changed from 120px to auto */
+        bottom: 0;
+        /* Positioned at the bottom */
+        width: 100%;
+        height: auto;
+        /* Changed from calc(100% - 120px) to auto */
+        overflow-y: auto;
+        /* Ensure scrollable if content overflows */
+        z-index: 1000;
+        /* Ensure sidebar is above other content */
+        box-shadow: 0px -4px 6px rgba(0, 0, 0, 0.1);
+        /* Add a shadow to distinguish from content */
+      }
+
+      .sidebar.hidden {
+        bottom: -100%;
+        /* Slide down instead of left */
+        top: auto;
+      }
+
+      .content {
+        margin-top: 70px;
+        /* Ensure top margin is still applied */
+        margin-left: 0;
+        padding-bottom: 80px;
+        /* Add padding at the bottom for the fixed sidebar */
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .panel_title {
+        font-size: 1.2rem;
+      }
+
+      .logout_btn {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+      }
+
+      .sidebar a {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+      }
+
+      .sidebar a i {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 font-roboto">
+  <input type="checkbox" id="check" hidden>
+  <header class="bg-gray-800 text-white flex items-center justify-between py-2 px-4 fixed top-0 left-0 w-full z-10">
+    <label for="check" class="sidebar_toggle cursor-pointer text-xl text-white hover:text-blue-400 transition duration-300 ease-in-out">
+      <i class="fas fa-bars"></i>
+    </label>
+    <img src="{% static 'images/TARKBYTE_Logo_Transparent.png' %}" class="logo h-10 w-10 mr-2" alt="Tarkbyte Logo">
+    <div class="panel_title text-lg font-semibold text-white flex-grow text-center">Tarkbyte - <span class="text-blue-400">Admin Panel</span></div>
+    <form action="#" method="post">
+      <button type="submit" class="logout_btn bg-red-500 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded focus:outline-none focus:shadow-outline flex items-center">
+        <i class="fas fa-sign-out-alt mr-1"></i> Logout
+      </button>
+    </form>
+  </header>
+
+  <div class="sidebar bg-gray-800 text-white fixed top-0 left-0 w-64 h-full transition-all duration-300 ease-in-out overflow-y-auto" id="sidebar">
+    <div class="profile_info mt-8">
+      <img src="{% static 'images/admin-icn.png' %}" class="profile_image rounded-full mx-auto block h-24 w-24 object-cover" alt="Profile Image">
+      <h4 class="text-gray-300 text-center text-md py-4">Admin</h4>
+    </div>
+    <nav>
+      <a href="/admin-dashboard" class="active hover:bg-gray-700 transition duration-300 ease-in-out">
+        <i class="fas fa-desktop"></i> <span>Dashboard</span>
+      </a>
+      <a href="/admin-teacher" class="hover:bg-gray-700 transition duration-300 ease-in-out">
+        <i class="fas fa-chalkboard-teacher"></i> <span>Teacher</span>
+      </a>
+      <a href="/admin-student" class="hover:bg-gray-700 transition duration-300 ease-in-out">
+        <i class="fas fa-user-graduate"></i> <span>Student</span>
+      </a>
+      <a href="/admin-attendance" class="hover:bg-gray-700 transition duration-300 ease-in-out">
+        <i class="fas fa-address-card"></i> <span>Attendance</span>
+      </a>
+      <a href="/admin-fee" class="hover:bg-gray-700 transition duration-300 ease-in-out">
+        <i class="fas fa-dollar-sign"></i> <span>Fee</span>
+      </a>
+      <a href="/admin-notice" class="hover:bg-gray-700 transition duration-300 ease-in-out">
+        <i class="fas fa-bullhorn"></i> <span>Notice</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="content bg-gray-100 min-h-screen transition-all duration-300 ease-in-out" id="mainContent">
+    <div class="container mx-auto p-4">
+      <h1 class="text-2xl font-semibold text-gray-800 mb-4">Dashboard</h1>
+      <div class="bg-white rounded-md shadow-md p-6">
+        <p class="text-gray-700">Welcome to the Admin Panel! This is your dashboard.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sidebarToggle = document.querySelector('.sidebar_toggle');
+    const sidebar = document.getElementById('sidebar');
+    const content = document.getElementById('mainContent');
+    const check = document.getElementById('check');
+
+    sidebarToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('hidden');
+      content.classList.toggle('full');
+    });
+
+    //For মোবাইলে মেনু toggle কাজ করার জন্য।
+    check.addEventListener('change', () => {
+      if (check.checked) {
+        sidebar.classList.remove('hidden');
+        content.classList.add('full');
+      } else {
+        sidebar.classList.add('hidden');
+        content.classList.remove('full');
+      }
+    });
+  </script>
+</body>
+
+</html>

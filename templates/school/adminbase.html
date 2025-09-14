@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarkbyte - Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 font-roboto text-base">
+  <!-- Header -->
+  <header class="bg-gray-800 text-white fixed top-0 left-0 w-full flex items-center justify-between h-16 px-6 z-20">
+    <!-- Sidebar toggle -->
+    <button id="sidebarToggle" class="text-3xl text-white hover:text-blue-400 focus:outline-none mr-6">
+      <i class="fas fa-bars"></i>
+    </button>
+    <!-- Logo -->
+    <img src="{% static 'images/TARKBYTE_Logo_Transparent.png' %}" class="h-12 w-12 ml-4 mr-6" alt="Tarkbyte Logo">
+    <!-- Title -->
+    <div class="flex-1 text-center text-2xl font-semibold uppercase">
+      Tarkbyte - <span class="text-blue-400">Admin Panel</span>
+    </div>
+    <!-- Logout -->
+    <form action="{% url 'logout' %}" method="post" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit" class="logout_btn" style="background: #dd3b30; border: none; cursor: pointer; padding: 5px; border-radius: 2px; font-size: 15px; font-weight: 600; color: #fff; transition: 0.5s;">Logout</button>
+    </form>
+  </header>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="bg-gray-800 text-white fixed top-16 left-0 h-[calc(100%-4rem)] w-64 transition-transform duration-300 overflow-y-auto z-10">
+    <div class="mt-6 text-center">
+      <img src="{% static 'images/admin-icn.png' %}" class="mx-auto h-24 w-24 rounded-full object-cover" alt="Admin Profile">
+      <h4 class="mt-4 text-gray-300 font-medium text-lg">Admin {{ request.user.first_name }}</h4>
+    </div>
+    <nav class="mt-6 text-base">
+      <a href="/admin-dashboard" class="block py-3 px-6 hover:bg-gray-700 transition"> <i class="fas fa-desktop mr-3"></i> Dashboard</a>
+      <a href="/admin-teacher" class="block py-3 px-6 hover:bg-gray-700 transition"> <i class="fas fa-chalkboard-teacher mr-3"></i> Teacher</a>
+      <a href="/admin-student" class="block py-3 px-6 hover:bg-gray-700 transition"> <i class="fas fa-user-graduate mr-3"></i> Student</a>
+      <a href="/admin-attendance" class="block py-3 px-6 hover:bg-gray-700 transition"> <i class="fas fa-address-card mr-3"></i> Attendance</a>
+      <a href="/admin-fee" class="block py-3 px-6 hover:bg-gray-700 transition"> <i class="fa fa-rupee-sign mr-3"></i> Fee</a>
+      <a href="/admin-notice" class="block py-3 px-6 hover:bg-gray-700 transition"> <i class="fas fa-bullhorn mr-3"></i> Notice</a>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <main id="mainContent" class="ml-64 pt-16 transition-all duration-300">
+    <div class="p-6">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <!-- Sidebar toggle script -->
+  <script>
+    const btn = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const main = document.getElementById('mainContent');
+    btn.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+      main.classList.toggle('ml-0');
+      main.classList.toggle('ml-128');
+    });
+  </script>
+</body>
+
+</html>

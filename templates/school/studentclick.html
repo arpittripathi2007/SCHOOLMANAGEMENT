@@ -1,0 +1,70 @@
+{% extends 'school/homebase.html' %}
+{% block content %}
+<style>
+  .jumbotron {
+    background-color: #e9ecef;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    margin-bottom: 0;
+    text-align: center;
+  }
+
+  .jumbotron h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+  }
+
+  .jumbotron p {
+    font-size: 1.25rem;
+    color: #7f8c8d;
+    margin-bottom: 1.5rem;
+  }
+
+  .jumbotron hr {
+    margin: 1rem auto;
+    width: 60%;
+    border-top: 2px solid #ced4da;
+  }
+
+  .jumbotron .btn {
+    margin: 0 0.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .jumbotron {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    .jumbotron h1 {
+      font-size: 2rem;
+    }
+
+    .jumbotron p {
+      font-size: 1.1rem;
+    }
+
+    .jumbotron hr {
+      width: 80%;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .jumbotron .btn {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+  }
+</style>
+<div class="jumbotron">
+  <h1 class="display-4">Student Login Panel</h1>
+  <p class="lead">Welcome to School Management System.</p>
+  <hr class="my-4">
+  <p class="lead">
+    <a class="btn btn-danger btn-lg" href="studentsignup" role="button">New Admission</a>
+    <a class="btn btn-success btn-lg" href="studentlogin" role="button">Login</a>
+  </p>
+</div>
+{% endblock content %}

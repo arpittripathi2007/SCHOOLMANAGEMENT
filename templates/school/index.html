@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>School Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .jumbotron {
+      background-image: url('{% static "images/EmpClass.jpg" %}');
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: white;
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .jumbotron h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .jumbotron h3 {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .jumbotron p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .glow {
+      font-size: 2.5rem;
+      color: #ffffff;
+      text-align: center;
+      animation: glow 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      }
+
+      to {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      }
+    }
+
+    .btn-danger {
+      background-color: #dc3545;
+      border-color: #dc3545;
+    }
+
+    .btn-danger:hover {
+      background-color: #c82333;
+      border-color: #c82333;
+    }
+
+    /* Cards Styles */
+    .card {
+      margin-bottom: 2rem;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      color: #2c3e50;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-text {
+      font-size: 1rem;
+      color: #7f8c8d;
+    }
+
+    .card-body {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  {% include "school/navbar.html" %}
+  <div class="jumbotron">
+    <h1 class="display-4 glow">School Management System</h1>
+    <h3 class="text-center">Built By TarkByte</h3>
+    <p class="lead">
+      <a class="btn btn-danger btn-lg" href="/studentsignup" role="button">Sign Up as Student</a>
+    </p>
+  </div>
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="card-title"><i class="fas fa-chalkboard-teacher mr-2"></i> Teachers</h2>
+            <p class="card-text">Number of Teachers: {{ teacher_count }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="card-title"><i class="fas fa-user-graduate mr-2"></i> Students</h2>
+            <p class="card-text">Number of Students: {{ student_count }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="card-title"><i class="fas fa-users mr-2"></i> Users</h2>
+            <p class="card-text">Number of Users: {{ user_count }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% include "school/footer.html" %}
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous">
+  </script>
+</body>
+
+</html>

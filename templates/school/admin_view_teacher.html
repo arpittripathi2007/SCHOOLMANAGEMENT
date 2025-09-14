@@ -1,0 +1,160 @@
+{% extends 'school/adminbase.html' %}
+
+{% block content %}
+
+<head>
+  <style>
+    /* Ensure the table is responsive */
+    .table-responsive {
+      overflow-x: auto;
+      margin-top: 20px;
+      /* Add some margin above the table */
+    }
+
+    /* Style for the table */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      background-color: #fff;
+      color: #333;
+      border: 1px solid #ddd;
+    }
+
+    .table thead th {
+      vertical-align: bottom;
+      border-bottom: 2px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .table tbody tr {
+      border-bottom: 1px solid #ddd;
+    }
+
+    .table tbody tr:nth-child(odd) {
+      background-color: #f9f9f9;
+    }
+
+
+    .table td,
+    .table th {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: #f5f5f5;
+    }
+
+    /* Style for links */
+    a:link {
+      text-decoration: none;
+    }
+
+    /* Center heading */
+    h6 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      /* Increased font size for better readability */
+      color: #2c3e50;
+    }
+
+    /* Adjust row margin */
+    .row {
+      margin-top: 20px;
+      /* Changed from 100px to 20px */
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 100%;
+      /* Ensure row doesn't overflow on small screens */
+    }
+
+    /* Style for buttons */
+    .btn {
+      padding: 8px 16px;
+      font-size: 1rem;
+      border-radius: 0.3rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      border: 1px solid transparent;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      display: inline-flex; /* Use inline-flex for better alignment */
+      align-items: center;    /* Vertically center icon and text */
+    }
+
+    .btn-primary {
+      background-color: #3498db;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #2980b9;
+    }
+
+    .btn-danger {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background-color: #c0392b;
+    }
+
+    .btn-xs {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+    }
+
+    .glyphicon {
+      margin-right: 5px;
+    }
+  </style>
+</head>
+
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <div class="panel panel-primary">
+        <div class="panel-heading">
+          <h6 class="panel-title">Teachers</h6>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover table-striped table-bordered" id="dev-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Salary</th>
+                <th>Joining Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for t in teachers %}
+              <tr>
+                <td>{{ t.get_name }}</td>
+                <td>{{ t.mobile }}</td>
+                <td>&#8377;{{ t.salary }}</td>
+                <td>{{ t.joindate }}</td>
+                <td>
+                  <a class="btn btn-primary btn-xs" href="{% url 'update-teacher' t.id %}">
+                    <span class="glyphicon glyphicon-edit"></span> Edit
+                  </a>
+                  <a class="btn btn-danger btn-xs" href="{% url 'delete-teacher-from-school' t.id %}">
+                    <span class="glyphicon glyphicon-trash"></span> Delete
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

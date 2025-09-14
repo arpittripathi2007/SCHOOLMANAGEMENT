@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+{% load widget_tweaks %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Tarkbyte - Django</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style type="text/css">
+    body {
+      color: #aa082e;
+      background-color: #b6bde7;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .note {
+      text-align: center;
+      background: linear-gradient(to right, #343a40, #607d8b);
+      color: #fff;
+      font-weight: bold;
+      padding: 1rem;
+      border-radius: 0.5rem 0.5rem 0 0;
+    }
+
+    .form-content {
+      padding: 2rem;
+      border: 1px solid #ced4da;
+      border-radius: 0 0 0.5rem 0.5rem;
+      margin-bottom: 2rem;
+      background-color: #fff;
+    }
+
+    .form-control {
+      border-radius: 0.375rem;
+      margin-bottom: 1rem;
+    }
+
+    .btnSubmit {
+      border: none;
+      border-radius: 0.375rem;
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      background: #4caf50;
+      color: #fff;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .btnSubmit:hover {
+      background: #45a049;
+    }
+
+    .text-center {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .register-form {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    @media (max-width: 768px) {
+      .form-content {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .register-form {
+        padding: 0 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% include "school/navbar.html" %}
+  <div class="container mt-5">
+    <div class="register-form">
+      <form method="post">
+        {% csrf_token %}
+        <div class="form">
+          <div class="note">
+            <p class="h4">Add New Admin To School</p>
+          </div>
+          <div class="form-content">
+            <div class="form-group">
+              {% render_field form.first_name class="form-control" placeholder="First Name" %}
+            </div>
+            <div class="form-group">
+              {% render_field form.last_name class="form-control" placeholder="Last Name" %}
+            </div>
+            <div class="form-group">
+              {% render_field form.username class="form-control" placeholder="Username" %}
+            </div>
+            <div class="form-group">
+              {% render_field form.password class="form-control" placeholder="Password" %}
+            </div>
+            <button type="submit" class="btnSubmit">Submit</button>
+            <div class="text-center">
+              Already have an account?
+              <a href="adminlogin">Login here</a>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% include "school/footer.html" %}
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous">
+  </script>
+</body>
+
+</html>
